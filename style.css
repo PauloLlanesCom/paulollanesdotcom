@@ -277,10 +277,11 @@ body {
     filter: invert(1);
 }
 
-/* Fix LinkedIn logo centering (image is non-square 39x30) */
+/* Center the "in" square, ignoring the ® beside it (square is the left 30px of a 39px-wide image).
+   Uses translate, not transform, so the hover scale doesn't override it. */
 #socialmedia img[alt="LinkedIn"] {
-    object-position: center center;
-    transform: translateX(-1px);
+    translate: calc(4.5 / 39 * 100%);
+    transform-origin: calc(15 / 39 * 100%) center;
 }
 
 #copyright {
